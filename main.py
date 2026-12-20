@@ -1,5 +1,6 @@
 import time
 from time import sleep
+dad_mad = False
 one = "not picked"
 two = "not picked"
 
@@ -34,8 +35,9 @@ print("but for you... you have to continue the family business. Yes, for the res
 print(" ")
 time.sleep(0.1)
 slow_print("Dad: CHILD! GET BACK TO WORKKK!!  >:(", secs)
-shade = "black"
-screen_shade = "#C82909" #a red
+shade = "yellow"
+#screen_shade = "#C82909" #a red
+screen_shade = "#06032B"  #a navy
 print(" ")
 print(" ")
 slow_print("welp...", secs)
@@ -48,6 +50,7 @@ screen.bgcolor("black")
 t = turtle.Turtle()  #text-turtle
 s = turtle.Turtle()  #scene-turtle
 p = turtle.Turtle()  #player-marker-turtle
+st = turtle.Turtle()  #star-turtle
 
 t.hideturtle()
 s.hideturtle()
@@ -61,6 +64,8 @@ def t_presets():
     global shade
     t.hideturtle()
     t.clear()
+    t.penup()
+    t.goto(0, 150)
     t.color(shade) #starts as black
     screen.ontimer(t_clear, 3000)
 
@@ -69,39 +74,96 @@ def t_clear():
 
 def s_presets():
     global shade1
+    global dad_mad
     s.hideturtle()
     s.clear()
-    s.color("black", shade1)
+    s.shape("square")
+    s.shapesize(stretch_wid = 10, stretch_len = 10, outline = 1)
+    if dad_mad == True:
+        s.color("red", shade1)
+    if dad_mad == False:
+        s.color(shade1, shade1)
     s.penup()
+    s.stamp()
 
 def p_presets():
-    p.dot
+    p.shape("circle")
     p.shapesize(stretch_wid = 0.5, stretch_len = 0.5, outline = 1)
     p.color("orange", "yellow")
     p.showturtle()
     p.penup()
-    
+
+def fact_presets():
+    global shade
+    t.clear()
+    t.hideturtle()
+    t.shape("circle")
+    t.shapesize(stretch_wid = 10, stretch_len = 10, outline = 1)
+    t.color("#70634B", "#70634B")
+    t.stamp()
+    shade = "white"
+
+#def star():
 
 def s_factory_load():
     global shade1
-    shade1 = "gray"
+    global dad_mad
+    shade1 = "#363232"
     s_presets()
-    s.shapesize(stretch_wid = 5, stretch_len = 5, outline = 1)
+    s.shapesize(stretch_wid = 5, stretch_len = 5, outline = 1)  #border for if dad_mad == True
     s.stamp()
-
 
 screen_presets()
 t_presets()
 t.write("Dad is angry. \nWhat do you do??", align = "center", font = ("Courier New", 20, "normal"))
 
+def one_1_fact():
+    t.clear()
+    fact_presets()
+    t.write("According to Sandra Knispel's 2025 article on rochester.edu, \n(105 Israeli participating) teens were found to \nheed warnings more when parents modeled \nvalues and showed understanding.")
+
 def one_submissive():
+    global dad_mad
     global one
     one = "submissive"
-    screen.bgcolor("#D65238")
+    #screen.bgcolor("#D65238")
     t_presets()
     t.write("FACTORY", align = "center", font = ("Impact", 30, "normal"))
     s_factory_load()
     p_presets()
+
+def bedroom_load():
+    global shade1
+    shade1 = "black"
+    s_presets()
+    s.color("black", "black")  #nighttime; child wanted to stay asleep and wake up later or smth
+    s.shapesize(stretch_wid = 10, stretch_len = 10, outline = 1)
+    s.stamp()
+    s_presets()
+
+
+def one_unbothered():
+    global dad_mad
+    global one
+    one = "unbothered"
+    t_presets()
+    t.write("YOUR ROOM", align = "center", font = ("Impact", 30, "normal"))
+    bedroom_load()
+    p.hideturtle
+    p.shape("square")  #temporary; for bed.
+    p.shapesize(stretch_wid = 1, stretch_len = 2, outline = 1)
+    p.color("white", "green")
+    p.stamp()
+    p_presets()
+
+def one_cantankerous():
+    global dad_mad
+    global one
+    one = "cantankerous"
+    t_presets()
+    t.write("BASEMENT", align = "center", font = ("Impact", 30, "normal"))
+    p_presets()
+
 
 for gap in range(3):
     print(" ")
@@ -116,5 +178,42 @@ print(" ")
 print(" ")
 one_choice = input("Answer with 1, 2, or 3.")
 if one_choice == "1":
+    dad_mad = False
     print("You sigh to yourself before you adhere to your father's wishes once again. You are still in your sleepwear when you arrive at the Factory.")
     one_submissive()
+    one_1_fact()
+    print(" ")
+    slow_print("...but is Dad listening to you?")
+    print(" ")
+    print("1)  Yeah, he for sure is! He's just not a morning person.")
+    print("2)  No... but I'll still finish my work here and then talk to him about it.")
+    two_choice = input("What do you think?  (1 or 2)  ")
+    if two_choice == "2":
+        slow_print("YOU:  This feels off... but everyone deserves a second chance.", secs)
+        print(" ")
+    if two_choice == "1":
+        slow_print("YOU:  We all have bad days.", secs)
+        print(" ")
+        print("I'll just finish my work here.")
+if one_choice == "2":
+    dad_mad = True
+    print("You say nothing, roll over in your bed, and fall asleep to the sounds of your galactic backyard.")
+    one_unbothered()
+if one_choice == "3":
+    dad_mad = True
+    print("YOU: NO, I WON'T OKAY??? LET ME SLEEP.")
+    print(" ")
+    slow_print("DAD: CHILD, COME HERE RIGHT NOW. NOW!!", secs)
+    print(" ")
+    print(" ")
+    print("YOU: NO!!")
+    print(" ")
+    slow_print("DAD: JEREMY AND NICO! Toss that one into the detention ward.", secs)
+    print(" ")
+    print(" ")
+    print("Your own cousins will not listen to you. They're much older than you are, so they're stronger and larger in size. You struggled in vain, but were ultimately still tossed into the Basement, seething after spitting out insults at Dad.")
+    one_cantankerous()
+
+
+
+screen.mainloop()
