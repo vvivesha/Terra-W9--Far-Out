@@ -4,6 +4,9 @@ dad_mad = False
 fact_time = False
 one = "not picked"
 two = "not picked"
+came_from_fps = False
+shove_active = False
+instant_trace = True
 
 def slow_print(text, delay):
     for letter in text:
@@ -53,27 +56,38 @@ s = turtle.Turtle()  #scene-turtle
 p = turtle.Turtle()  #player-marker-turtle
 st = turtle.Turtle()  #star-turtle
 f = turtle.Turtle()  #fact-turtle
+d = turtle.Turtle()  #dad-turtle
 
 f.hideturtle()
 t.hideturtle()
 s.hideturtle()
 p.showturtle()
 st.hideturtle()  #for now
+d.hideturtle()
 
 screen.tracer(0)
 
-def f_clear():
+def f_clear():  #every time u directly call upon this function, put cme_from_fps = False
     global fact_time
+    global came_from_fps
     if fact_time == False:
         f.clear()
     if fact_time == True:
         p.hideturtle()
     screen.update()
+    if came_from_fps == True:
+        screen.ontimer(fps, 1000)
+    else:
+        return
 
 def fps():
+    global came_from_fps
+    global instant_trace
+    came_from_fps = True
     screen.ontimer(f_clear, 3000)
-    screen.update()
-    screen.ontimer(1000)
+    if instant_trace == True:
+        screen.update()
+    #screen.ontimer(1000)
 
 fps()
 
@@ -124,6 +138,18 @@ def p_presets():
     p.penup()
     screen.update()
 
+def d_presets():
+    global dad_mad
+    d.hideturtle
+    d.penup()
+    d.shape("circle")
+    d.shapesize(stretch_wid = 0.8, stretch_len = 0.9, outline = 1)
+    if dad_mad == True:
+        d.color("gray", "red")
+    if dad_mad == False:
+        d.color("gray", "green")
+    screen.update()
+
 def fact_presets():
     global shade
     global fact_time
@@ -167,6 +193,15 @@ def one_1_fact():
     f.write("According to Sandra Knispel's \n2025 article on rochester.edu, \n(105 Israeli participating) \nteens were found to \nheed warnings more when \nparents modeled values and \nshowed understanding.", align = "center", font = ("Verdana", 8, "normal"))
     screen.update()
     #time.sleep(5)
+
+def two_1_fact():
+    global fact_time
+    fact_time = True
+    f.clear()
+    fact_presets()
+    #f.goto(0, -50)
+    f.write("A 2026 article by the \nWorld Health Organization \nsays that parents/caregivers\n that were \"maltreated \nthemselves as a child\" \nhave an increased chance \nto take part in child \nmaltreatment.", align = "center", font = ("Verdana", 8, "normal"))
+    screen.update()
 
 def one_submissive():
     global dad_mad
@@ -213,6 +248,70 @@ def one_cantankerous():
     p_presets()
     screen.update()
 
+def shoved_effect_up():
+    global shove_active
+    if shove_active == True:
+        p.penup()
+        p.color("orange", "yellow")
+        shove_active = False
+        screen.ontimer(shoved_effect_down, 300)
+
+def shoved_effect_down():
+    global shove_active
+    if shove_active == True:
+        p.color("white", "gray")
+        p.pendown()
+        p.color("orange", "red")
+        screen.ontimer(shoved_effect_up, 300) 
+    else:
+        p.penup()
+        p.color("orange", "yellow")
+        #return 
+
+def dad_shove():
+    global shove_active
+    global instant_trace
+    shove_active = False
+    screen.update()
+    instant_trace = False
+    screen.tracer(1)
+    p.showturtle()
+    d.showturtle()
+    time.sleep(1)
+    d.speed(1)
+    #d.goto(p)
+    d.goto(p.pos())
+    if d.distance(p) < 0.7:
+        d.speed(0.5)
+        d.backward(5)
+        p.speed(0.7)
+        p.forward(20)
+        screen.ontimer(shoved_effect_down, 300)
+        d.backward(1)
+        p.right(3)
+        p.forward(2)
+        p.left(1)
+        d.right(3)
+        d.speed(1)
+        d.forward(2)
+        p.forward(5)
+        p.speed(1)
+        shove_active = False
+        screen.tracer(0)
+        instant_trace = True
+        screen.update()
+
+def one1_hallway():
+    global dad_mad
+    d_presets()
+    p_presets()
+    d.goto(0, -100)
+    d.showturtle()
+    dad_shove()
+    p.color("orange", "red")
+    screen.update()
+    screen.bgcolor("#A3333D")
+    return
 
 for gap in range(3):
     print(" ")
@@ -240,9 +339,75 @@ if one_choice == "1":
     print("2)  No... but I'll still finish my work here and then talk to him about it.")
     two_choice = input("What do you think?  (1 or 2)  ")
     if two_choice == "2":
+        fact_time = False
         slow_print("YOU:  This feels off... but everyone deserves a second chance.", secs)
         print(" ")
+        for gap in range(3):
+            print(" ")
+        print("========")
+        print("LATER...")
+        print("========")
+        print(" ")
+        slow_print("DAD [in a hushed tone]:  Hey son, sorry about the yelling, early this morning.", secs)
+        print(" ")
+        print("You feel some of the weight be lifted off of your chest as relief washes over you.")
+        print(" ")
+        slow_print("YOU [also in a hushed tone]:  Dad, why did you yell at me?", secs)
+        print(" ")
+        slow_print("DAD [in a guarded voice]:  Personal matters. Tomorrow, get up a half-hour earlier. If I find you still snoozing like the sun, you\'re sleeping in the backyard, for the next night.", secs)
+        print(" ")
+        slow_print("YOU [in a normal voice-volume]:  But, Dad... that's a bit extreme...", secs)
+        print(" ")
+        print("Dad's phone starts ringing. Mom is calling him from her house")
+        print("Mom and Dad have been divorced since 2 weeks ago. Ever since Dad won custody over me, I haven't even seen Mom's face.")
+        print(" ")
+        slow_print("MOM [from Dad's phone]:  ... [static noises are heard] ... Hello??", secs)
+        print(" ")
+        slow_print("DAD:  Yes?", secs)
+        print(" ")
+        slow_print("MOM [desperate]:  I know that... [you cannot hear part of what she's telling Dad] ... but please ... can I just have my child back?", secs)
+        print(" ")
+        print("Oh. It\'s about me...")
+        slow_print("YOU:  Mom...?", secs)
+        print(" ")
+        slow_print("MOM [shocked]:  My child!! Come to me, I\'ll take care of you! I love-", secs)
+        print(" ")
+        print("Dad hung up the phone on Mom. He looks both annoyed and angry.")
+        print("You begin to think that Dad is a bit intimidating")
+        fact_time = True
+        two_1_fact()
+        for gap in range(3):
+            print(" ")
+        input("Press Enter to continue.")
+        fact_time = False
+        print(" ")
+        slow_print("DAD [angry]:  YOU. Do not speak to that woman ever again.", secs)
+        print(" ")
+        slow_print("YOU:  But-", secs)
+        print(" ")
+        slow_print("DAD [fuming and yelling]:  I SAID. Do NOT!!", secs)
+        one1_hallway()
+        print(" ")
+        slow_print("You are hurt.", 0.1)
+        print(" ")
+        print("1)  Ask your big cousins for help")
+        print("2)  Run to your Bedroom.")
+        three_choice = input("What should you do?  (1 or 2)  ")
+        if three_choice == "1":
+            for gap in range(3):
+                print(" ")
+            print("I'll ask my cousins for help.")
+            print("You walk over to your cousins' room. Their doors are cracked open.")
+            print(" ")
+            slow_print("COUSIN 1 [speaking quietly to COUSIN 2]:  I don't know, I kinda feel bad about this.", secs)
+            print(" ")
+            slow_print("COUSIN 2 [firmly but quietly]:  It\'s either this situation or living with our father. At least you have a proper bed, now.", secs)
+            print(" ")
+            print("You\'ve heard enough. It sounds like your cousins are too fearful of Uncle's household to risk standing up for you.")
+            print("You silently retreat from their doorway to return to your Bedroom.")
+            bedroom_load()
     if two_choice == "1":
+        fact_time = False
         slow_print("YOU:  We all have bad days.", secs)
         print(" ")
         print("I'll just finish my work here.")
