@@ -1,6 +1,7 @@
 import time
 from time import sleep
 dad_mad = False
+fact_time = False
 one = "not picked"
 two = "not picked"
 
@@ -51,26 +52,54 @@ t = turtle.Turtle()  #text-turtle
 s = turtle.Turtle()  #scene-turtle
 p = turtle.Turtle()  #player-marker-turtle
 st = turtle.Turtle()  #star-turtle
+f = turtle.Turtle()  #fact-turtle
 
+f.hideturtle()
 t.hideturtle()
 s.hideturtle()
 p.showturtle()
+st.hideturtle()  #for now
+
+screen.tracer(0)
+
+def f_clear():
+    global fact_time
+    if fact_time == False:
+        f.clear()
+    if fact_time == True:
+        p.hideturtle()
+    screen.update()
+
+def fps():
+    screen.ontimer(f_clear, 3000)
+    screen.update()
+    screen.ontimer(1000)
+
+fps()
 
 def screen_presets():
     global screen_shade
     screen.bgcolor(screen_shade) #a red
+    screen.update()
 
 def t_presets():
     global shade
+    global fact_time
     t.hideturtle()
     t.clear()
     t.penup()
-    t.goto(0, 150)
+    if fact_time == True:
+        t.goto(0, 150)
+    else:
+        t.goto(0, 0)
     t.color(shade) #starts as black
-    screen.ontimer(t_clear, 3000)
+    # if fact_time == False:
+    #     screen.ontimer(f_clear, 3000)
+    screen.update()
 
 def t_clear():
     t.clear()
+    screen.update()
 
 def s_presets():
     global shade1
@@ -85,6 +114,7 @@ def s_presets():
         s.color(shade1, shade1)
     s.penup()
     s.stamp()
+    screen.update()
 
 def p_presets():
     p.shape("circle")
@@ -92,16 +122,26 @@ def p_presets():
     p.color("orange", "yellow")
     p.showturtle()
     p.penup()
+    screen.update()
 
 def fact_presets():
     global shade
-    t.clear()
-    t.hideturtle()
-    t.shape("circle")
-    t.shapesize(stretch_wid = 10, stretch_len = 10, outline = 1)
-    t.color("#70634B", "#70634B")
-    t.stamp()
-    shade = "white"
+    global fact_time
+    fact_time = True
+    f.penup()
+    f.goto(0, 0)
+    f.clear()
+    f.hideturtle()
+    f.shape("circle")
+    f.shapesize(stretch_wid = 10, stretch_len = 10, outline = 1)
+    f.color("white", "#70634B")
+    f.stamp()
+    shade = "white"  #font color of the fact-text
+    f.seth(0)
+    f.right(90)
+    f.forward(50)
+    screen.update()
+    return
 
 #def star():
 
@@ -112,15 +152,21 @@ def s_factory_load():
     s_presets()
     s.shapesize(stretch_wid = 5, stretch_len = 5, outline = 1)  #border for if dad_mad == True
     s.stamp()
+    screen.update()
 
 screen_presets()
 t_presets()
 t.write("Dad is angry. \nWhat do you do??", align = "center", font = ("Courier New", 20, "normal"))
+screen.update()
 
 def one_1_fact():
-    t.clear()
+    global fact_time
+    fact_time = True
+    f.clear()
     fact_presets()
-    t.write("According to Sandra Knispel's 2025 article on rochester.edu, \n(105 Israeli participating) teens were found to \nheed warnings more when parents modeled \nvalues and showed understanding.")
+    f.write("According to Sandra Knispel's \n2025 article on rochester.edu, \n(105 Israeli participating) \nteens were found to \nheed warnings more when \nparents modeled values and \nshowed understanding.", align = "center", font = ("Verdana", 8, "normal"))
+    screen.update()
+    #time.sleep(5)
 
 def one_submissive():
     global dad_mad
@@ -131,6 +177,7 @@ def one_submissive():
     t.write("FACTORY", align = "center", font = ("Impact", 30, "normal"))
     s_factory_load()
     p_presets()
+    screen.update()
 
 def bedroom_load():
     global shade1
@@ -140,7 +187,7 @@ def bedroom_load():
     s.shapesize(stretch_wid = 10, stretch_len = 10, outline = 1)
     s.stamp()
     s_presets()
-
+    screen.update()
 
 def one_unbothered():
     global dad_mad
@@ -155,6 +202,7 @@ def one_unbothered():
     p.color("white", "green")
     p.stamp()
     p_presets()
+    screen.update()
 
 def one_cantankerous():
     global dad_mad
@@ -163,6 +211,7 @@ def one_cantankerous():
     t_presets()
     t.write("BASEMENT", align = "center", font = ("Impact", 30, "normal"))
     p_presets()
+    screen.update()
 
 
 for gap in range(3):
@@ -183,7 +232,9 @@ if one_choice == "1":
     one_submissive()
     one_1_fact()
     print(" ")
-    slow_print("...but is Dad listening to you?")
+    input("Press Enter to continue.")
+    print(" ")
+    slow_print("...but is Dad listening to you?", secs)
     print(" ")
     print("1)  Yeah, he for sure is! He's just not a morning person.")
     print("2)  No... but I'll still finish my work here and then talk to him about it.")
@@ -211,7 +262,7 @@ if one_choice == "3":
     slow_print("DAD: JEREMY AND NICO! Toss that one into the detention ward.", secs)
     print(" ")
     print(" ")
-    print("Your own cousins will not listen to you. They're much older than you are, so they're stronger and larger in size. You struggled in vain, but were ultimately still tossed into the Basement, seething after spitting out insults at Dad.")
+    print("Your own cousins will not listen to you. They're much older than you are, so they're both bigger and stronger. You struggled in vain, but were ultimately still tossed into the Basement, seething after spitting out insults at Dad.")
     one_cantankerous()
 
 
