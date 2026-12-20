@@ -1,4 +1,4 @@
-# Terra-W9--Star-Farm
+# Terra-W9--Star-Factory
 
 ## How to play:
 - Play the game by interacting with its storyline (using the text-based terminal)
