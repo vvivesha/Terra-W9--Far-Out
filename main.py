@@ -749,7 +749,7 @@ def restart1():
     global secs
     screen.clear()
     restart2()
-    print("Far off")
+    print("Far out")
     print("=======")
     for gap in range(3):
         print(" ")
