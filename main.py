@@ -178,15 +178,18 @@ def bg_flash():
     global st_size
     values1 = range(1, 5)
     values2 = range(6, 15)
-    if st_size in values1:
-        screen.bgcolor("white")
-        screen.update()
-        screen.bgcolor("#06032B")
-        return
-    if st_size in values2:
-        screen.bgcolor("#A39BA8")
-        screen.update()
-        screen.bgcolor("#06032B")
+    for flashing in range(3):
+        if st_size in values1:
+            screen.bgcolor("white")
+            screen.update()
+            screen.bgcolor("#06032B")
+            screen.update()
+            return
+        if st_size in values2:
+            screen.bgcolor("#A39BA8")
+            screen.update()
+            screen.bgcolor("#06032B")
+            screen.update()
 
 def st_presets():
     global st_size
@@ -249,7 +252,10 @@ def building_star():
     global working_done
     global work
     global dad_text_done
+    f.clear()
     working_done = False
+    fps()
+    p_presets()
     st_presets()
     if dad_text_done == True:
         return
@@ -594,7 +600,17 @@ def restart3():
                 print("You silently retreat from their doorway to return to your Bedroom.")
                 bedroom_load()
                 print("Another day. Could tomorrow be any worse?")
-                replay = input("You've reached the end of this path in the story! Press 1 then Enter to replay!  ")
+                if one == "unbothered":
+                    commentary = "The sun will encourage you to persevere, no?"
+                if one == "cantankerous":
+                    commentary = "I guess that anger won, just this once :0"
+                if one == "submissive":
+                    commentary = "You live to see another day. Yayayay!"
+                print(" ")
+                slow_print("You discovered the happy ending!!!!!!!!", secs)
+                print(" ")
+                print("Before you go: You were " + one + ". " + commentary + " (You\'ve reached the end of this pathway!)")
+                replay = input("Stick around to discovered more endings? Press 1 then Enter to replay!  ")
                 if replay == "1":
                     restart1()
         if two_choice == "1":
@@ -628,6 +644,19 @@ def restart3():
                         slow_print("Though it is neither ideal nor a characteristic of a healthy relationship, sometimes the relationship reaches this stage once one or both sides fail to satisfy the other.", secs)
                         print(" ")
                         print("You completed the Ignorer 2 Ending! Play again?")
+                        if one == "submissive":
+                            commentary = "You opted for a peaceful outcome. Did you find it peaceful?"
+                        if one == "unbothered":
+                            commentary = "Dad won't allow you to ignore him much longer... replay to find out what happens next!"
+                        if one == "cantankerous":
+                            commentary = "You definetely responded to sparks with your own fire."
+                        for gap in range(3):
+                            print(" ")
+                        print(" ")
+                        slow_print("How did you do? You chose to be " + one + ". " + commentary, secs)
+                        print(" ")
+                        for gap in range(3):
+                            print(" ")
                         replay = input("Press 1 to play again; to exit the game, close out these two game-windows.")
                         if replay == "1":
                             restart1()
@@ -643,6 +672,13 @@ def restart3():
         input("Press Enter to continue.")
         for gap in range(5):
             print(" ")
+        if one == "submissive":
+            commentary = "You did your best to keep Dad\'s emotions away from the danger zone."
+        if one == "cantankerous":
+            commentary = "You didn't appreciate Dad\'s attitude. So, you gave him some of what\'s in YOUR head. Another father would be likely to agree with your decision."
+        if one == "unbothered":
+            commentary = "After a while of this kind of treatment, ignoring the source of unhappy feelings and stress can certainly feel alluring."
+        slow_print("Summary of your choices: You chose to be " + one + ". " + commentary, secs)
         slow_print("You've reached the end of this pathway. Play again? (Press 1, then press Enter. To leave, exit these 2 game-windows.)", secs)
         print(" ")
         replay = input("Leave or discover more endings?  ")
@@ -683,6 +719,13 @@ def restart3():
             fact_time = True
             three_2_fact()
             input("Press Enter to continue.")
+            if one == "cantankerous":
+                commentary = "Careful, though. If Dad was angrier, you would've been in more trouble..."
+            if one == "unbothered":
+                commentary = "It won\'t work every time. You get to interpret if it worked out, this time."
+            if one == "submissive":
+                commentary = "That was a sad ending. How about you retry?"
+            print("Your summary: You played as a " + one + "player. " + commentary)
             print("The End!")
             replay = input("Would you like to replay? Press 1 and then Enter, if yes! Otherwise, simply exit out of these two game-windows.")
             if replay == "1":
