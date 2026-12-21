@@ -7,49 +7,86 @@ two = "not picked"
 came_from_fps = False
 shove_active = False
 instant_trace = True
+working_done = True #???
+work = 0
+st_size = 3
+awaiting_next = True
+dad_text_done = False
+
+def restart2():
+    global dad_mad
+    global fact_time
+    global one
+    global two
+    global came_from_fps
+    global shove_active
+    global instant_trace
+    global working_dong
+    global work
+    global st_size
+    global awaiting_next
+    global dad_text_done
+    dad_mad = False
+    fact_time = False
+    one = "not picked"
+    two = "not picked"
+    came_from_fps = False
+    shove_active = False
+    instant_trace = True
+    working_done = True #???
+    work = 0
+    st_size = 3
+    awaiting_next = True
+    dad_text_done = False
 
 def slow_print(text, delay):
     for letter in text:
         print(letter, flush = True, end = "")
         sleep(delay)
 
-print("Star Farm")
-print("=========")
-for gap in range(3):
+def restart1():
+    global dad_mad
+    global speed_mode
+    global shade
+    global screen_shade
+    restart2()
+    print("Star Farm")
+    print("=========")
+    for gap in range(3):
+        print(" ")
+    #print("=========")
+    speed_mode = input("Activate Speed Mode?  (y/n)  ")
+    if speed_mode == "y":
+        secs = 0
+    if speed_mode == "n":
+        secs = 0.05
+    slow_print("***Use this window to interact with the game. For extra visual pleasure, consider using a split-screen setup to see both this and the visual window!", secs)
     print(" ")
-#print("=========")
-speed_mode = input("Activate Speed Mode?  (y/n)  ")
-if speed_mode == "y":
-    secs = 0
-if speed_mode == "n":
-    secs = 0.05
-slow_print("***Use this window to interact with the game. For extra visual pleasure, consider using a split-screen setup to see both this and the visual window!", secs)
-print(" ")
-print("***Visual window loading...")
-for gap in range(5):
+    print("***Visual window loading...")
+    for gap in range(5):
+        print(" ")
+    print("--------------------")
+    print("-----background-----")
+    print("--------------------")
+    for gap in range(3):
+        print(" ")
+    slow_print("In this universe, all kinds of things are possible.", secs)
     print(" ")
-print("--------------------")
-print("-----background-----")
-print("--------------------")
-for gap in range(3):
+    print("but for you... you have to continue the family business. Yes, for the rest of your life.")
     print(" ")
-slow_print("In this universe, all kinds of things are possible.", secs)
-print(" ")
-print("but for you... you have to continue the family business. Yes, for the rest of your life.")
-print(" ")
-time.sleep(0.1)
-slow_print("Dad: CHILD! GET BACK TO WORKKK!!  >:(", secs)
-shade = "yellow"
-#screen_shade = "#C82909" #a red
-screen_shade = "#06032B"  #a navy
-print(" ")
-print(" ")
-slow_print("welp...", secs)
-print(" ")
-input("Press anything and then Enter to continue.")
-import turtle
-screen = turtle.Screen()
-screen.bgcolor("black")
+    time.sleep(0.1)
+    slow_print("Dad: CHILD! GET BACK TO WORKKK!!  >:(", secs)
+    shade = "yellow"
+    #screen_shade = "#C82909" #a red
+    screen_shade = "#06032B"  #a navy
+    print(" ")
+    print(" ")
+    slow_print("welp...", secs)
+    print(" ")
+    input("Press anything and then Enter to continue.")
+    import turtle
+    screen = turtle.Screen()
+    screen.bgcolor("black")
 
 t = turtle.Turtle()  #text-turtle
 s = turtle.Turtle()  #scene-turtle
@@ -169,6 +206,134 @@ def fact_presets():
     screen.update()
     return
 
+def dad_text():
+    global awaiting_next
+    global dad_text_done
+    dad_text_done = True
+    if awaiting_next == False:
+        return
+    else:
+        d.clear()
+        d.color("red", "red")
+        d.write("[with scorn in voice] \n...just be faster, next time.", align = "left", font = ("Courier New", 10, "italic"))
+        return
+
+def dad_impressed():
+    global work
+    global awaiting_next
+    global dad_text_done
+    if dad_text_done == True:
+        return
+    if work >= 20:
+        d_presets()
+        d.speed(1)
+        d.showturtle()
+        d.goto(p.pos())
+        if d.distance(p) < 2:
+            d.backward(3)
+        d.pencolor("white")
+        d.write("Hey, son. I'm sorry about earlier. \n Your work is impressive.", align = "left", font = ("Courier New", 10, "normal"))
+        if awaiting_next == True:
+            dad_text()
+            return
+        if awaiting_next == False:
+            screen.ontimer(dad_impressed, 1000)
+        d_presets()
+        return
+
+def bg_flash():
+    global st_size
+    values1 = range(1, 5)
+    values2 = range(6, 15)
+    if st_size in values1:
+        screen.bgcolor("white")
+        screen.update()
+        screen.bgcolor("#06032B")
+        return
+    if st_size in values2:
+        screen.bgcolor("#A39BA8")
+        screen.update()
+        screen.bgcolor("#06032B")
+
+def st_presets():
+    global st_size
+    global work
+    global dad_text_done
+    if dad_text_done == True:
+        return
+    if work >= 20:
+        dad_impressed()
+        return
+    st.clear()
+    work += 1
+    if work == 5:
+        st_size += 1
+    if work == 8:
+        st_size += 1
+    if work == 10:
+        st_size += 1
+    if work == 15:
+        st_size += 2
+    if work > 20:
+        st_size += 3
+    #for repeats in range(5): #bc 360 degrees / 5 = 72 degrees
+    st.clear()
+    st.penup()
+    st.hideturtle()
+    st.shape("triangle")
+    st.setheading(0)
+    st.shapesize(stretch_wid = int(st_size), stretch_len = int(st_size))
+    st.color("white", "yellow")
+    st.stamp()
+    for repeats in range(5):
+        st.right(72)
+        st.stamp()
+        screen.update()
+        bg_flash()
+        screen.update()
+
+def p_working_anim():
+    global instant_trace
+    global working_done
+    global work
+    if p.distance(st) < 100 and work >= 10:
+        p.backward(70)
+    for working in range(3):
+        instant_trace = False
+        screen.tracer(1)
+        p.speed(1)
+        p.backward(2)
+        p.left(1)
+        p.forward(1)
+        p.right(1)
+        p.forward(1)
+    if working_done == True:
+        return
+    else:
+        screen.ontimer(building_star, 3000)
+
+def building_star():
+    global working_done
+    global work
+    global dad_text_done
+    working_done = False
+    st_presets()
+    if dad_text_done == True:
+        return
+    p_working_anim()
+    p.pencolor("white")
+    if work == 1:
+        p.clear()
+        p.write("builidng star", align = "center", font = ("Courier New", 10, "normal"))
+    bg_flash()
+    p_presets()
+    p.showturtle()
+    if work <= 3:
+        p.goto(st.pos())
+    if p.distance(st) < 20:
+        p.backward(45)
+        p_working_anim()
+
 #def star():
 
 def s_factory_load():
@@ -201,6 +366,14 @@ def two_1_fact():
     fact_presets()
     #f.goto(0, -50)
     f.write("A 2026 article by the \nWorld Health Organization \nsays that parents/caregivers\n that were \"maltreated \nthemselves as a child\" \nhave an increased chance \nto take part in child \nmaltreatment.", align = "center", font = ("Verdana", 8, "normal"))
+    screen.update()
+
+def one_3_fact():
+    global fact_time
+    fact_time = True
+    f.clear()
+    fact_presets()
+    f.write("From an article by Yshai \nBoussi, posted on \nportlandfamilycounseling.com, \nteens may not open up to their \nparents in case that \nthey add to their stress.", align = "center", font = ("Verdana", 8, "normal"))
     screen.update()
 
 def one_submissive():
@@ -276,6 +449,7 @@ def dad_shove():
     instant_trace = False
     screen.tracer(1)
     p.showturtle()
+    d_presets()
     d.showturtle()
     time.sleep(1)
     d.speed(1)
@@ -313,122 +487,155 @@ def one1_hallway():
     screen.bgcolor("#A3333D")
     return
 
-for gap in range(3):
+
+def restart3():
+    for gap in range(3):
+        print(" ")
+    print("---")
     print(" ")
-print("---")
-print(" ")
-slow_print("1)  Listen to Dad and go to the family's factory", secs)
-print(" ")
-slow_print("2)  Return to your room and ignore Dad", secs)
-print(" ")
-slow_print("3)  Yell back at Dad with attitude", secs)
-print(" ")
-print(" ")
-one_choice = input("Answer with 1, 2, or 3.")
-if one_choice == "1":
-    dad_mad = False
-    print("You sigh to yourself before you adhere to your father's wishes once again. You are still in your sleepwear when you arrive at the Factory.")
-    one_submissive()
-    one_1_fact()
+    slow_print("1)  Listen to Dad and go to the family's factory", secs)
     print(" ")
-    input("Press Enter to continue.")
+    slow_print("2)  Return to your room and ignore Dad", secs)
     print(" ")
-    slow_print("...but is Dad listening to you?", secs)
+    slow_print("3)  Yell back at Dad with attitude", secs)
     print(" ")
-    print("1)  Yeah, he for sure is! He's just not a morning person.")
-    print("2)  No... but I'll still finish my work here and then talk to him about it.")
-    two_choice = input("What do you think?  (1 or 2)  ")
-    if two_choice == "2":
-        fact_time = False
-        slow_print("YOU:  This feels off... but everyone deserves a second chance.", secs)
+    print(" ")
+    one_choice = input("Answer with 1, 2, or 3.")
+    if one_choice == "1":
+        dad_mad = False
+        print("You sigh to yourself before you adhere to your father's wishes once again. You are still in your sleepwear when you arrive at the Factory.")
+        one_submissive()
+        one_1_fact()
         print(" ")
-        for gap in range(3):
-            print(" ")
-        print("========")
-        print("LATER...")
-        print("========")
-        print(" ")
-        slow_print("DAD [in a hushed tone]:  Hey son, sorry about the yelling, early this morning.", secs)
-        print(" ")
-        print("You feel some of the weight be lifted off of your chest as relief washes over you.")
-        print(" ")
-        slow_print("YOU [also in a hushed tone]:  Dad, why did you yell at me?", secs)
-        print(" ")
-        slow_print("DAD [in a guarded voice]:  Personal matters. Tomorrow, get up a half-hour earlier. If I find you still snoozing like the sun, you\'re sleeping in the backyard, for the next night.", secs)
-        print(" ")
-        slow_print("YOU [in a normal voice-volume]:  But, Dad... that's a bit extreme...", secs)
-        print(" ")
-        print("Dad's phone starts ringing. Mom is calling him from her house")
-        print("Mom and Dad have been divorced since 2 weeks ago. Ever since Dad won custody over me, I haven't even seen Mom's face.")
-        print(" ")
-        slow_print("MOM [from Dad's phone]:  ... [static noises are heard] ... Hello??", secs)
-        print(" ")
-        slow_print("DAD:  Yes?", secs)
-        print(" ")
-        slow_print("MOM [desperate]:  I know that... [you cannot hear part of what she's telling Dad] ... but please ... can I just have my child back?", secs)
-        print(" ")
-        print("Oh. It\'s about me...")
-        slow_print("YOU:  Mom...?", secs)
-        print(" ")
-        slow_print("MOM [shocked]:  My child!! Come to me, I\'ll take care of you! I love-", secs)
-        print(" ")
-        print("Dad hung up the phone on Mom. He looks both annoyed and angry.")
-        print("You begin to think that Dad is a bit intimidating")
-        fact_time = True
-        two_1_fact()
-        for gap in range(3):
-            print(" ")
         input("Press Enter to continue.")
-        fact_time = False
         print(" ")
-        slow_print("DAD [angry]:  YOU. Do not speak to that woman ever again.", secs)
+        slow_print("...but is Dad listening to you?", secs)
         print(" ")
-        slow_print("YOU:  But-", secs)
-        print(" ")
-        slow_print("DAD [fuming and yelling]:  I SAID. Do NOT!!", secs)
-        one1_hallway()
-        print(" ")
-        slow_print("You are hurt.", 0.1)
-        print(" ")
-        print("1)  Ask your big cousins for help")
-        print("2)  Run to your Bedroom.")
-        three_choice = input("What should you do?  (1 or 2)  ")
-        if three_choice == "1":
+        print("1)  Yeah, he for sure is! He's just not a morning person.")
+        print("2)  No... but I'll still finish my work here and then talk to him about it.")
+        two_choice = input("What do you think?  (1 or 2)  ")
+        if two_choice == "2":
+            fact_time = False
+            slow_print("YOU:  This feels off... but everyone deserves a second chance.", secs)
+            print(" ")
             for gap in range(3):
                 print(" ")
-            print("I'll ask my cousins for help.")
-            print("You walk over to your cousins' room. Their doors are cracked open.")
+            print("========")
+            print("LATER...")
+            print("========")
             print(" ")
-            slow_print("COUSIN 1 [speaking quietly to COUSIN 2]:  I don't know, I kinda feel bad about this.", secs)
+            slow_print("DAD [in a hushed tone]:  Hey son, sorry about the yelling, early this morning.", secs)
             print(" ")
-            slow_print("COUSIN 2 [firmly but quietly]:  It\'s either this situation or living with our father. At least you have a proper bed, now.", secs)
+            print("You feel some of the weight be lifted off of your chest as relief washes over you.")
             print(" ")
-            print("You\'ve heard enough. It sounds like your cousins are too fearful of Uncle's household to risk standing up for you.")
-            print("You silently retreat from their doorway to return to your Bedroom.")
-            bedroom_load()
-    if two_choice == "1":
-        fact_time = False
-        slow_print("YOU:  We all have bad days.", secs)
+            slow_print("YOU [also in a hushed tone]:  Dad, why did you yell at me?", secs)
+            print(" ")
+            slow_print("DAD [in a guarded voice]:  Personal matters. Tomorrow, get up a half-hour earlier. If I find you still snoozing like the sun, you\'re sleeping in the backyard, for the next night.", secs)
+            print(" ")
+            slow_print("YOU [in a normal voice-volume]:  But, Dad... that's a bit extreme...", secs)
+            print(" ")
+            print("Dad's phone starts ringing. Mom is calling him from her house")
+            print("Mom and Dad have been divorced since 2 weeks ago. Ever since Dad won custody over me, I haven't even seen Mom's face.")
+            print(" ")
+            slow_print("MOM [from Dad's phone]:  ... [static noises are heard] ... Hello??", secs)
+            print(" ")
+            slow_print("DAD:  Yes?", secs)
+            print(" ")
+            slow_print("MOM [desperate]:  I know that... [you cannot hear part of what she's telling Dad] ... but please ... can I just have my child back?", secs)
+            print(" ")
+            print("Oh. It\'s about me...")
+            slow_print("YOU:  Mom...?", secs)
+            print(" ")
+            slow_print("MOM [shocked]:  My child!! Come to me, I\'ll take care of you! I love-", secs)
+            print(" ")
+            print("Dad hung up the phone on Mom. He looks both annoyed and angry.")
+            print("You begin to think that Dad is a bit intimidating")
+            fact_time = True
+            two_1_fact()
+            for gap in range(3):
+                print(" ")
+            input("Press Enter to continue.")
+            fact_time = False
+            print(" ")
+            slow_print("DAD [angry]:  YOU. Do not speak to that woman ever again.", secs)
+            print(" ")
+            slow_print("YOU:  But-", secs)
+            print(" ")
+            slow_print("DAD [fuming and yelling]:  I SAID. Do NOT!!", secs)
+            one1_hallway()
+            print(" ")
+            slow_print("You are hurt.", 0.1)
+            print(" ")
+            print("1)  Ask your big cousins for help")
+            print("2)  Run to your Bedroom.")
+            three_choice = input("What should you do?  (1 or 2)  ")
+            if three_choice == "1":
+                for gap in range(3):
+                    print(" ")
+                print("I'll ask my cousins for help.")
+                print("You walk over to your cousins' room. Their doors are cracked open.")
+                print(" ")
+                slow_print("COUSIN 1 [speaking quietly to COUSIN 2]:  I don't know, I kinda feel bad about this.", secs)
+                print(" ")
+                slow_print("COUSIN 2 [firmly but quietly]:  It\'s either this situation or living with our father. At least you have a proper bed, now.", secs)
+                print(" ")
+                print("You\'ve heard enough. It sounds like your cousins are too fearful of Uncle's household to risk standing up for you.")
+                print("You silently retreat from their doorway to return to your Bedroom.")
+                bedroom_load()
+        if two_choice == "1":
+            fact_time = False
+            slow_print("YOU:  We all have bad days.", secs)
+            print(" ")
+            print("I'll just finish my work here.")
+            print("As you work at Dad's Star Factory, you eventually make a star so great that you never would've thought that you could've made such a thing.")
+            building_star()
+            if awaiting_next == False:
+                print("But do you believe him?")
+                print("1)  Nod along and say nothing")
+                print("2)  Tune him out")
+                three_choice = input("What will you do?  (1 or 2)  ")
+                if three_choice == "1":
+                    print("You nod along, say nothing, and allow him to eventually leave you alone.")
+                    bedroom_load()
+                    print("As you head back to your Bedroom, you wonder: ")
+                    fact_time = True
+                    one_3_fact()
+                if three_choice == "2":
+                    print("You ignore him. It feels nice.")
+                    print(" ")
+                    slow_print("DAD [confused]:  CHILD. Did you hear me at all??", secs)
+                    print(" ")
+                    for gap in range(5):
+                        print("***This is not advice for a relationship. This is only part of the story and the game. I am not responsible for issues outside of the mechanics/quality of the game. Please contact a professional; I am not a professional. Thank you!")
+                        print(" ")
+                        slow_print("Congratulations, you have become like many other teens that have learned to ignore their parents.", secs)
+                        print(" ")
+                        slow_print("Though it is neither ideal nor a characteristic of a healthy relationship, sometimes the relationship reaches this stage once one or both sides fail to satisfy the other.", secs)
+                        print(" ")
+                        print("You completed the Ignorer 2 Ending! Play again?")
+                        replay = input("Press 1 to play again; to exit the game, close out these two game-windows.")
+                        if replay == "1":
+                            restart1()
+    if one_choice == "2":
+        dad_mad = True
+        print("You say nothing, roll over in your bed, and fall asleep to the sounds of your galactic backyard.")
+        one_unbothered()
+    if one_choice == "3":
+        dad_mad = True
+        print("YOU: NO, I WON'T OKAY??? LET ME SLEEP.")
         print(" ")
-        print("I'll just finish my work here.")
-if one_choice == "2":
-    dad_mad = True
-    print("You say nothing, roll over in your bed, and fall asleep to the sounds of your galactic backyard.")
-    one_unbothered()
-if one_choice == "3":
-    dad_mad = True
-    print("YOU: NO, I WON'T OKAY??? LET ME SLEEP.")
-    print(" ")
-    slow_print("DAD: CHILD, COME HERE RIGHT NOW. NOW!!", secs)
-    print(" ")
-    print(" ")
-    print("YOU: NO!!")
-    print(" ")
-    slow_print("DAD: JEREMY AND NICO! Toss that one into the detention ward.", secs)
-    print(" ")
-    print(" ")
-    print("Your own cousins will not listen to you. They're much older than you are, so they're both bigger and stronger. You struggled in vain, but were ultimately still tossed into the Basement, seething after spitting out insults at Dad.")
-    one_cantankerous()
+        slow_print("DAD: CHILD, COME HERE RIGHT NOW. NOW!!", secs)
+        print(" ")
+        print(" ")
+        print("YOU: NO!!")
+        print(" ")
+        slow_print("DAD: JEREMY AND NICO! Toss that one into the detention ward.", secs)
+        print(" ")
+        print(" ")
+        print("Your own cousins will not listen to you. They're much older than you are, so they're both bigger and stronger. You struggled in vain, but were ultimately still tossed into the Basement, seething after spitting out insults at Dad.")
+        one_cantankerous()
+
+restart3()
 
 
 
