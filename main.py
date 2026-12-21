@@ -12,6 +12,10 @@ work = 0
 st_size = 3
 awaiting_next = True
 dad_text_done = False
+screen_shade = "black"
+shade = "yellow"
+secs = 0
+
 
 def restart2():
     global dad_mad
@@ -49,6 +53,7 @@ def restart1():
     global speed_mode
     global shade
     global screen_shade
+    global secs
     restart2()
     print("Star Farm")
     print("=========")
@@ -85,7 +90,7 @@ def restart1():
     print(" ")
     input("Press anything and then Enter to continue.")
 
-    
+
 import turtle
 screen = turtle.Screen()
 screen.bgcolor("black")
@@ -378,6 +383,14 @@ def one_3_fact():
     f.write("From an article by Yshai \nBoussi, posted on \nportlandfamilycounseling.com, \nteens may not open up to their \nparents in case that \nthey add to their stress.", align = "center", font = ("Verdana", 8, "normal"))
     screen.update()
 
+def two_fact():
+    global fact_time
+    fact_time = True
+    f.clear()
+    fact_presets()
+    f.write("In 2024, Tyler Woods posted \nan article on psychologytoday.com, \nmentioning a study's findings: \n26 percent of young adults \nare estranged from their \nfathers and 6 percent are estranged\n from their mothers.", align = "center", font = ("Verdana", 9, "normal"))
+    screen.update()
+
 def one_submissive():
     global dad_mad
     global one
@@ -584,6 +597,10 @@ def restart3():
                 print("You\'ve heard enough. It sounds like your cousins are too fearful of Uncle's household to risk standing up for you.")
                 print("You silently retreat from their doorway to return to your Bedroom.")
                 bedroom_load()
+                print("Another day. Could tomorrow be any worse?")
+                replay = input("You've reached the end of this path in the story! Press 1 then Enter to replay!  ")
+                if replay == "1":
+                    restart1()
         if two_choice == "1":
             fact_time = False
             slow_print("YOU:  We all have bad days.", secs)
@@ -622,6 +639,18 @@ def restart3():
         dad_mad = True
         print("You say nothing, roll over in your bed, and fall asleep to the sounds of your galactic backyard.")
         one_unbothered()
+        print("As you continue to lay on your bed, you begin to feel a tad guilty for ignoring Dad.")
+        print(" ")
+        slow_print("YOU [in your head]:  Well, he would've ignored me or my feelings. So it's only fair.", secs)
+        two_fact()
+        input("Press Enter to continue.")
+        for gap in range(5):
+            print(" ")
+        slow_print("You've reached the end of this pathway. Play again? (Press 1, then press Enter. To leave, exit these 2 game-windows.)", secs)
+        print(" ")
+        replay = input("Leave or discover more endings?  ")
+        if replay == "1":
+            restart1()
     if one_choice == "3":
         dad_mad = True
         print("YOU: NO, I WON'T OKAY??? LET ME SLEEP.")
