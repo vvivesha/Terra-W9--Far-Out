@@ -84,9 +84,11 @@ def restart1():
     slow_print("welp...", secs)
     print(" ")
     input("Press anything and then Enter to continue.")
-    import turtle
-    screen = turtle.Screen()
-    screen.bgcolor("black")
+
+    
+import turtle
+screen = turtle.Screen()
+screen.bgcolor("black")
 
 t = turtle.Turtle()  #text-turtle
 s = turtle.Turtle()  #scene-turtle
