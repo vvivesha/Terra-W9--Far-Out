@@ -1,3 +1,4 @@
+import random
 import time
 from time import sleep
 dad_mad = False
@@ -15,81 +16,6 @@ dad_text_done = False
 screen_shade = "black"
 shade = "yellow"
 secs = 0
-
-
-def restart2():
-    global dad_mad
-    global fact_time
-    global one
-    global two
-    global came_from_fps
-    global shove_active
-    global instant_trace
-    global working_dong
-    global work
-    global st_size
-    global awaiting_next
-    global dad_text_done
-    dad_mad = False
-    fact_time = False
-    one = "not picked"
-    two = "not picked"
-    came_from_fps = False
-    shove_active = False
-    instant_trace = True
-    working_done = True #???
-    work = 0
-    st_size = 3
-    awaiting_next = True
-    dad_text_done = False
-
-def slow_print(text, delay):
-    for letter in text:
-        print(letter, flush = True, end = "")
-        sleep(delay)
-
-def restart1():
-    global dad_mad
-    global speed_mode
-    global shade
-    global screen_shade
-    global secs
-    restart2()
-    print("Star Farm")
-    print("=========")
-    for gap in range(3):
-        print(" ")
-    #print("=========")
-    speed_mode = input("Activate Speed Mode?  (y/n)  ")
-    if speed_mode == "y":
-        secs = 0
-    if speed_mode == "n":
-        secs = 0.05
-    slow_print("***Use this window to interact with the game. For extra visual pleasure, consider using a split-screen setup to see both this and the visual window!", secs)
-    print(" ")
-    print("***Visual window loading...")
-    for gap in range(5):
-        print(" ")
-    print("--------------------")
-    print("-----background-----")
-    print("--------------------")
-    for gap in range(3):
-        print(" ")
-    slow_print("In this universe, all kinds of things are possible.", secs)
-    print(" ")
-    print("but for you... you have to continue the family business. Yes, for the rest of your life.")
-    print(" ")
-    time.sleep(0.1)
-    slow_print("Dad: CHILD! GET BACK TO WORKKK!!  >:(", secs)
-    shade = "yellow"
-    #screen_shade = "#C82909" #a red
-    screen_shade = "#06032B"  #a navy
-    print(" ")
-    print(" ")
-    slow_print("welp...", secs)
-    print(" ")
-    input("Press anything and then Enter to continue.")
-
 
 import turtle
 screen = turtle.Screen()
@@ -110,6 +36,26 @@ st.hideturtle()  #for now
 d.hideturtle()
 
 screen.tracer(0)
+
+def screen_presets():
+    global screen_shade
+    screen.bgcolor(screen_shade) #a red
+    screen.update()
+
+def t_presets():
+    global shade
+    global fact_time
+    t.hideturtle()
+    t.clear()
+    t.penup()
+    if fact_time == True:
+        t.goto(0, 150)
+    else:
+        t.goto(0, 0)
+    t.color(shade) #starts as black
+    # if fact_time == False:
+    #     screen.ontimer(f_clear, 3000)
+    screen.update()
 
 def f_clear():  #every time u directly call upon this function, put cme_from_fps = False
     global fact_time
@@ -134,26 +80,6 @@ def fps():
     #screen.ontimer(1000)
 
 fps()
-
-def screen_presets():
-    global screen_shade
-    screen.bgcolor(screen_shade) #a red
-    screen.update()
-
-def t_presets():
-    global shade
-    global fact_time
-    t.hideturtle()
-    t.clear()
-    t.penup()
-    if fact_time == True:
-        t.goto(0, 150)
-    else:
-        t.goto(0, 0)
-    t.color(shade) #starts as black
-    # if fact_time == False:
-    #     screen.ontimer(f_clear, 3000)
-    screen.update()
 
 def t_clear():
     t.clear()
@@ -388,7 +314,15 @@ def two_fact():
     fact_time = True
     f.clear()
     fact_presets()
-    f.write("In 2024, Tyler Woods posted \nan article on psychologytoday.com, \nmentioning a study's findings: \n26 percent of young adults \nare estranged from their \nfathers and 6 percent are estranged\n from their mothers.", align = "center", font = ("Verdana", 9, "normal"))
+    f.write("In 2024, Tyler Woods \nposted an article on \npsychologytoday.com, \nmentioning a study's findings: \n26 percent of young adults \nare estranged from their \nfathers and 6 percent \nare estranged\n from their mothers.", align = "center", font = ("Verdana", 9, "normal"))
+    screen.update()
+
+def three_2_fact():
+    global fact_time
+    fact_time = True
+    f.clear()
+    fact_presets()
+    f.write("An article found on \npositivepsychology.com \nthat was written by \nAnna Katharina Schaffner, \nPhD, says that \"Meta Analyses \nhave revealed that the \nglobal prevalence of childhood \nemotional neglect is around 18% \n(Stoltenborgh et al., \n2013; Stoltenborgh et al., \n2015)\"", align = "center", font = ("Verdana", 8, "normal"))
     screen.update()
 
 def one_submissive():
@@ -502,8 +436,70 @@ def one1_hallway():
     screen.bgcolor("#A3333D")
     return
 
+def numeral_stuff():
+    global spot_x
+    global spot_y
+    global number_set
+    global speeds
+    global spot_x_range
+    global spot_y_range
+    number_set = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
+    spot_x_range = range(-50, 50)
+    spot_y_range = range(-60, 60)
+
+
+def player_frantic_anim():
+    global instant_trace
+    global spot_x
+    global spot_y
+    global speeds
+    global number_set
+    global spot_x_range
+    global spot_y_range
+    numeral_stuff()
+    p_presets()
+    instant_trace = False
+    screen.tracer(1)
+    speeds = random.choice(number_set)
+    p.speed(0.8)
+    p.color("#A33B20", "#F64740")
+    spot_x = random.randint(spot_x_range)
+    spot_y = random.randint(spot_y_range)
+    p.goto(spot_x, spot_y)
+
+def restart2():
+    global dad_mad
+    global fact_time
+    global one
+    global two
+    global came_from_fps
+    global shove_active
+    global instant_trace
+    global working_dong
+    global work
+    global st_size
+    global awaiting_next
+    global dad_text_done
+    dad_mad = False
+    fact_time = False
+    one = "not picked"
+    two = "not picked"
+    came_from_fps = False
+    shove_active = False
+    instant_trace = True
+    working_done = True #???
+    work = 0
+    st_size = 3
+    awaiting_next = True
+    dad_text_done = False
+
+def slow_print(text, delay):
+    for letter in text:
+        print(letter, flush = True, end = "")
+        sleep(delay)
 
 def restart3():
+    fps()
     for gap in range(3):
         print(" ")
     print("---")
@@ -643,6 +639,7 @@ def restart3():
         print(" ")
         slow_print("YOU [in your head]:  Well, he would've ignored me or my feelings. So it's only fair.", secs)
         two_fact()
+        print(" ")
         input("Press Enter to continue.")
         for gap in range(5):
             print(" ")
@@ -650,6 +647,7 @@ def restart3():
         print(" ")
         replay = input("Leave or discover more endings?  ")
         if replay == "1":
+            screen.clear()
             restart1()
     if one_choice == "3":
         dad_mad = True
@@ -665,8 +663,92 @@ def restart3():
         print(" ")
         print("Your own cousins will not listen to you. They're much older than you are, so they're both bigger and stronger. You struggled in vain, but were ultimately still tossed into the Basement, seething after spitting out insults at Dad.")
         one_cantankerous()
+        print("You\'re stuck in the basement, now. You have two options:")
+        print("1)  Find something to free yourself with.")
+        print("2)  Scream for help and apologize profusely")
+        two_choice = input("What do you do, now?  (1 or 2)  ")
+        if two_choice == "1":
+            print("")
+        if two_choice == "2":
+            print(" ")
+            slow_print("YOU [desperately]:  I\'M SO SORRY, PLEASE LET ME OUT!!", secs)
+            print(" ")
+            player_frantic_anim()
+            print("You scream and scream.")
+            player_frantic_anim()
+            print(" ")
+            slow_print("But nobody seems to hear...", secs)
+            print(" ")
+            print("Abandonment is painful.")
+            fact_time = True
+            three_2_fact()
+            input("Press Enter to continue.")
+            print("The End!")
+            replay = input("Would you like to replay? Press 1 and then Enter, if yes! Otherwise, simply exit out of these two game-windows.")
+            if replay == "1":
+                restart1()
 
-restart3()
+
+def next_restart_part():
+    screen.bgcolor("black")
+    screen.tracer(0)
+    screen_presets()
+    t_presets()
+    t.write("Dad is angry. \nWhat do you do??", align = "center", font = ("Courier New", 20, "normal"))
+    screen.update()
+    restart3()
+
+def restart1():
+    global dad_mad
+    global speed_mode
+    global shade
+    global screen_shade
+    global secs
+    screen.clear()
+    restart2()
+    print("Far off")
+    print("=======")
+    for gap in range(3):
+        print(" ")
+    #print("=======")
+    speed_mode = input("Activate Speed Mode?  (y/n)  ")
+    if speed_mode == "y":
+        secs = 0
+    if speed_mode == "n":
+        secs = 0.05
+    slow_print("***Use this window to interact with the game. For extra visual pleasure, consider using a split-screen setup to see both this and the visual window!", secs)
+    print(" ")
+    print("***Visual window loading...")
+    for gap in range(5):
+        print(" ")
+    print("--------------------")
+    print("-----background-----")
+    print("--------------------")
+    for gap in range(3):
+        print(" ")
+    slow_print("In this universe, all kinds of things are possible.", secs)
+    print(" ")
+    print("but for you... you have to continue the family business. Yes, for the rest of your life.")
+    print(" ")
+    time.sleep(0.1)
+    slow_print("Dad: CHILD! GET BACK TO WORKKK!!  >:(", secs)
+    shade = "yellow"
+    #screen_shade = "#C82909" #a red
+    screen_shade = "#06032B"  #a navy
+    print(" ")
+    print(" ")
+    slow_print("welp...", secs)
+    print(" ")
+    input("Press anything and then Enter to continue.")
+    next_restart_part()
+
+
+
+restart1()
+
+
+    
+#restart3()
 
 
 
