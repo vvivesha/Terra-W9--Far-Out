@@ -1,8 +1,8 @@
 # Terra-W9--Far-Out
-(formerly named Star Factory)
+(formerly named Star Factory/Star Farm). Also forgot to write a description in Terra as well as update the title; just know that the most current title is "Far Out", thank you!!
 
 ## GitHub Release Page:
-Link: (to be added!)
+Link: https://github.com/vvivesha/Terra-W9--Far-Out/releases/tag/v1.0.0
 
 ## How it all works:
 1) you join! Durr!  :D  (more info on that provided to you below this section!)
