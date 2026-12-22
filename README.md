@@ -54,9 +54,14 @@ Steps to getting this game:
 
 ## Game, but caught in action:
 
-# Visuals:
+# Encounter some facts:
+<img width="988" height="479" alt="ss fact 1" src="https://github.com/user-attachments/assets/d7cc523a-4eb0-4d92-81b2-a21801090946" />
 
 # Storyline:
+<img width="992" height="394" alt="ss fact 2" src="https://github.com/user-attachments/assets/5320f535-def5-40c4-8e0e-298b7f731887" />
+<img width="990" height="480" alt="ss 1" src="https://github.com/user-attachments/assets/f5e7e523-b452-4f7c-b13c-955f4fbda8d2" />
 
-# Project during development (bloopers, kinda!):
-- not many images to add, since this project didn't bump into many sizable code-/logical-errors.
+# (Brief) Settings to be set:
+<img width="519" height="174" alt="ss slow mode" src="https://github.com/user-attachments/assets/514eaa1a-9ace-4845-9baf-49cd121029f3" />
+
+<img width="777" height="255" alt="ss speed mode setting" src="https://github.com/user-attachments/assets/dc3f9030-49bc-462e-b1af-17b23278520c" />
